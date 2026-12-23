@@ -8,6 +8,14 @@ Hasil pemeriksaan menggunakan `npm audit` pada Service A menemukan 7 kerentanan 
 
 Kerentanan ditemukan pada beberapa dependensi, yaitu body-parser, cookie, path-to-regexp, qs, dan send. Perbaikan otomatis menggunakan `npm audit fix` belum dapat menyelesaikan seluruh kerentanan karena membutuhkan pembaruan versi Express di luar rentang yang ditentukan.
 
+## Rencana Penanganan
+
+1. Mengidentifikasi kerentanan berdasarkan tingkat keparahan.
+2. Mencoba perbaikan menggunakan `npm audit fix`.
+3. Memeriksa versi dependensi yang tersedia.
+4. Memperbarui Express ke versi yang lebih aman tanpa mengganti major version.
+5. Menjalankan audit dan pengujian ulang untuk memastikan aplikasi tetap berjalan.
+
 ## Solusi
 
 Express diperbarui dari versi 4.18.2 menjadi 4.22.3 menggunakan perintah `npm install express@4.22.3 --save-exact`. Pembaruan tetap mempertahankan major version Express 4.
