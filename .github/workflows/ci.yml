@@ -17,11 +17,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version-file: ".nvmrc"
+          node-version-file: "service-c/.nvmrc"
           cache: "npm"
+          cache-dependency-path: "service-c/package-lock.json"
 
       - name: Install dependencies
         run: npm ci
+        working-directory: ./service-c
 
       - name: Check JavaScript syntax
         run: node --check index.js
+        working-directory: ./service-c
